@@ -33,3 +33,8 @@
 .fallback-mode #portfolio{left:auto;top:auto;min-height:0;height:560px;padding:20px;border-radius:16px}.fallback-mode .screen-content{height:auto;flex:1;font-size:16px;line-height:1.6}.fallback-mode .screen-content h1,.fallback-mode .screen-title{font-size:17px}.fallback-mode .screen-content h2{font-size:13px}.fallback-mode .screen-subtitle{font-size:14px;min-height:0}.fallback-mode .screen-menu{flex:1;grid-template-rows:repeat(3,minmax(0,1fr))}.fallback-mode .screen-menu button{font-size:12px;min-height:48px;padding:10px}.fallback-mode .screen-bottom{font-size:10px}.fallback-mode .screen-link{font-size:16px}.fallback-mode .skill-list li{font-size:12px;padding:10px}.fallback-mode .project-stack{font-size:14px}.fallback-mode .confirm-page{gap:16px}.fallback-mode .confirm-page h1{font-size:17px}.fallback-mode .confirm-page p{font-size:17px}.fallback-mode .confirm-page small{font-size:12px}.fallback-mode .confirm-actions button{font-size:13px;min-width:0;min-height:48px;padding:12px 20px}
 @media(max-width:400px){.fallback-mode #portfolio{padding:16px;height:600px}.fallback-mode .screen-menu{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(6,minmax(48px,1fr));gap:6px}.fallback-mode .screen-menu button{font-size:13px}.fallback-mode .screen-menu .menu-number{display:inline}.fallback-mode .os-status{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.screen-content .project-entry { padding: 18px 0 21px; border-top: 2px dotted #749668; }
+.screen-content .project-entry h2 { margin: 0 0 7px; }
+.screen-content .project-entry p { margin: 0 0 11px; line-height: 1.45; }
+.screen-content .project-entry a { display: inline-flex; align-items: center; }

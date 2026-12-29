@@ -62,7 +62,7 @@ try{
   assert.ok(!layout.overflow);assert.ok(layout.lcd.x>=-1&&layout.lcd.right<=w+1);assert.ok(layout.lcd.y>=0&&layout.lcd.bottom<=h-(h<550&&w/h>1.2?0:55));
   layout.menu.forEach(m=>{assert.ok(m.h>=44-1e-3&&m.w>=44,`${w}x${h} touch targets ${m.w}x${m.h}`);assert.ok(m.bottom<=layout.lcd.bottom&&m.right<=layout.lcd.right)});
   assert.ok(layout.controls.y>=0&&layout.controls.bottom<=h&&layout.controls.right<=w);assert.ok(layout.controls.right<=layout.lcd.x||layout.controls.y>=layout.lcd.bottom,'Touch controls must not cover the LCD');assert.equal(layout.zoom,1);
-  await p.getByRole('button',{name:'My About'}).tap();const before=await p.locator('.screen-content').evaluate(e=>e.scrollTop);await p.getByRole('button',{name:'Down',exact:true}).tap();assert.ok(await p.locator('.screen-content').evaluate(e=>e.scrollTop)>before);
+  await p.getByRole('button',{name:'About me'}).tap();const before=await p.locator('.screen-content').evaluate(e=>e.scrollTop);await p.getByRole('button',{name:'Down',exact:true}).tap();assert.ok(await p.locator('.screen-content').evaluate(e=>e.scrollTop)>before);
   await p.getByRole('button',{name:'Back',exact:true}).tap();await p.getByRole('button',{name:'My GitHub'}).tap();assert.ok(await p.getByText('Would you like to visit my GitHub profile?').isVisible());await p.getByRole('button',{name:'NO',exact:true}).tap();
   if([[320,568],[390,844],[844,390],[768,1024],[1920,1080]].some(([x,y])=>x===w&&y===h))await p.screenshot({path:`artifacts/orbit-screen-${w}x${h}.png`});
   result.screens.push({width:w,height:h,minMenuHeight:Math.min(...layout.menu.map(m=>m.h)),dpr:room.orbit.dpr,lcd:layout.lcd});await context.close();
@@ -75,10 +75,10 @@ try{
  const distance=(await info(mobile)).orbit.requestedDistance;await touch(cdp,[[1,150,380],[2,230,380]],'touchStart');for(let i=1;i<=10;i++)await touch(cdp,[[1,150-i*4,380],[2,230+i*4,380]]);await touch(cdp,[],'touchEnd');await mobile.waitForTimeout(50);
  assert.ok((await info(mobile)).orbit.requestedDistance<distance);assert.equal((await info(mobile)).view,'room');
  await touch(cdp,[[1,180,300]],'touchStart');await touch(cdp,[],'touchCancel');await swipe(cdp,280,350,180,350);assert.equal((await info(mobile)).view,'room');
- await mobile.getByRole('button',{name:'Reset room view'}).tap();await mobile.getByRole('button',{name:'Meet BMO'}).tap();await settle(mobile);await mobile.getByRole('button',{name:'My About'}).tap();
+ await mobile.getByRole('button',{name:'Reset room view'}).tap();await mobile.getByRole('button',{name:'Meet BMO'}).tap();await settle(mobile);await mobile.getByRole('button',{name:'About me'}).tap();
  const article=await mobile.locator('.screen-content').boundingBox(),angle=(await info(mobile)).orbit.azimuth;await swipe(cdp,article.x+article.width*.7,article.y+article.height-15,article.x+article.width*.7,article.y+15);await mobile.waitForTimeout(150);
  assert.ok(await mobile.locator('.screen-content').evaluate(e=>e.scrollTop)>0,'Native finger scrolling remains available inside the LCD');assert.equal((await info(mobile)).orbit.azimuth,angle);
- await mobile.setViewportSize({width:844,height:390});await settle(mobile);assert.ok(await mobile.getByRole('article',{name:'My About'}).isVisible());await mobile.screenshot({path:'artifacts/orbit-about-landscape.png'});
+ await mobile.setViewportSize({width:844,height:390});await settle(mobile);assert.ok(await mobile.getByRole('article',{name:'About me'}).isVisible());await mobile.screenshot({path:'artifacts/orbit-about-landscape.png'});
  await mobile.close();await page.close();assert.deepEqual(result.errors,[]);
  await writeFile('artifacts/orbit-audit.json',JSON.stringify(result,null,2));console.log(`Passed: ${Math.round(result.dragDegrees)}° real drag, 24 collision angles, ${contacts.length} grounded feet, ${result.screens.length} touch layouts, pinch/cancel/native scroll and return camera.`);
 }finally{await browser.close()}

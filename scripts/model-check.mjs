@@ -54,10 +54,10 @@ try{
  await mobile.goto('http://127.0.0.1:5173/');await mobile.waitForFunction(()=>window.portfolioDiagnostics?.().webgl);
  d=await mobile.evaluate(()=>window.portfolioDiagnostics());await mobile.touchscreen.tap(d.bmoCenter.x,d.bmoCenter.y);
  await mobile.waitForFunction(()=>window.portfolioDiagnostics().view==='portfolio'&&!window.portfolioDiagnostics().transitioning);
- await mobile.getByRole('button',{name:'My About'}).tap();await mobile.getByRole('button',{name:'Down',exact:true}).tap();assert.ok(await mobile.locator('.screen-content').evaluate(e=>e.scrollTop)>0);await mobile.close();
+ await mobile.getByRole('button',{name:'About me'}).tap();await mobile.getByRole('button',{name:'Down',exact:true}).tap();assert.ok(await mobile.locator('.screen-content').evaluate(e=>e.scrollTop)>0);await mobile.close();
  assert.deepEqual(results.errors,[]);
  await writeFile('artifacts/model-audit.json',JSON.stringify(results,null,2));
  console.log(`Passed: ${results.parts.length} model components, ${results.controls.length} physical controls, 7 model angles, 5 viewport compositions and mobile touch.`);
 }finally{await browser.close()}
 const noGL=await chromium.launch({...launch,args:['--disable-webgl','--no-sandbox']});
-try{const page=await noGL.newPage();await page.goto('http://127.0.0.1:5173/');await page.waitForSelector('.fallback-mode',{state:'attached'});await page.getByRole('button',{name:'My About'}).click();assert.ok(await page.getByRole('article',{name:'My About'}).isVisible());console.log('Readable WebGL fallback passed.')}finally{await noGL.close()}
+try{const page=await noGL.newPage();await page.goto('http://127.0.0.1:5173/');await page.waitForSelector('.fallback-mode',{state:'attached'});await page.getByRole('button',{name:'About me'}).click();assert.ok(await page.getByRole('article',{name:'About me'}).isVisible());console.log('Readable WebGL fallback passed.')}finally{await noGL.close()}
