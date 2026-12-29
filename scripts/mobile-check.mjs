@@ -40,7 +40,7 @@ for(const engine of engines){
    assert.ok(roomUI.entryBottom<=roomUI.hintTop||height<550,`${width}×${height}: room entry and hint overlap`);
    await page.getByRole('button',{name:'Meet BMO'}).tap();await settle(page);
    const menu=await layout(page,`${engine} ${width}×${height} menu`);
-   for(const name of ['My About','Projects','My Resume','Contact']){
+   for(const name of ['About me','Projects','My Resume','Contact']){
     await page.getByRole('button',{name,exact:true}).tap();
     await layout(page,`${engine} ${width}×${height} ${name}`);
     const article=page.locator('.screen-content');assert.equal(await article.evaluate(el=>el.scrollTop),0);
@@ -55,9 +55,9 @@ for(const engine of engines){
    for(const name of ['My LinkedIn','My GitHub']){await page.getByRole('button',{name,exact:true}).tap();await layout(page,`${engine} confirmation`);await page.getByRole('button',{name:'NO',exact:true}).tap()}
    if(width===428){
     await page.screenshot({path:`artifacts/mobile-${engine}-iphone13-menu.png`});
-    await page.getByRole('button',{name:'My About',exact:true}).tap();
+    await page.getByRole('button',{name:'About me',exact:true}).tap();
     await page.screenshot({path:`artifacts/mobile-${engine}-iphone13-about.png`});
-    for(const size of [{width:926,height:428},{width:428,height:746},{width:428,height:926}]){await page.setViewportSize(size);await settle(page);await layout(page,`${engine} orientation/browser-bar ${size.width}×${size.height}`);assert.ok(await page.getByRole('article',{name:'My About'}).isVisible())}
+    for(const size of [{width:926,height:428},{width:428,height:746},{width:428,height:926}]){await page.setViewportSize(size);await settle(page);await layout(page,`${engine} orientation/browser-bar ${size.width}×${size.height}`);assert.ok(await page.getByRole('article',{name:'About me'}).isVisible())}
     await page.getByRole('button',{name:'Back',exact:true}).tap();
     // Safe-area values emulate the space occupied by a notch and the home indicator.
     await page.addStyleTag({content:':root{--safe-top:47px;--safe-bottom:34px}'});
@@ -70,8 +70,8 @@ for(const engine of engines){
   // If WebGL is unavailable, all real content and links still fit a native-width view.
   const p=await browser.newPage({viewport:{width:320,height:568},hasTouch:true,isMobile:true});
   await p.addInitScript(()=>{const get=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(kind,...args){return /webgl/.test(kind)?null:get.call(this,kind,...args)}});
-  await p.goto(base);await p.waitForSelector('body.fallback-mode',{state:'attached'});await p.getByRole('button',{name:'My About',exact:true}).tap();
-  assert.ok(await p.getByRole('article',{name:'My About'}).isVisible());assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await p.goto(base);await p.waitForSelector('body.fallback-mode',{state:'attached'});await p.getByRole('button',{name:'About me',exact:true}).tap();
+  assert.ok(await p.getByRole('article',{name:'About me'}).isVisible());assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   assert.ok(await p.locator('.screen-content').evaluate(el=>el.scrollWidth<=el.clientWidth+1));await p.close();
  }finally{await browser.close()}
 }

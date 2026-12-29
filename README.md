@@ -1,8 +1,10 @@
 # BMO Portfolio
 
-An interactive 3D portfolio set inside a cartoon treehouse. Meet BMO, explore the room, and use the character's controls to browse Emre Donmez's projects, background, resume, and contact information.
+An interactive 3D portfolio set inside a cartoon treehouse. Meet BMO, explore the room, and use the character's controls to browse Emre Dönmez’s projects, background, resume, and contact information.
 
-**[Explore the live portfolio](https://emreedonmez.com)**
+**[Explore the live portfolio](https://emreedonmez.com)** · [Automated checks](https://github.com/emreedonmez/BMO-portfolio/actions/workflows/checks.yml)
+
+Choose **Meet BMO → Projects** for direct links to QueryLens, HydroScope, Pikopy, İpucum and TaskFlow. Use the arrow keys to scroll and Escape to return. The same content is available in the HTML fallback.
 
 ![The portfolio's fully modelled treehouse room with BMO seated in the foreground](docs/images/room.png)
 
