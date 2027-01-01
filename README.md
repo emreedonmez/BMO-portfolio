@@ -115,7 +115,7 @@ scripts/             Browser checks and geometry inspection fixtures
 tests/               Unit and configuration tests
 ```
 
-To adapt the portfolio, start with `src/content.js` and replace `public/ozgecmis.pdf` with your own resume. Review the page title, metadata, and profile links before publishing your own copy. Rendering and interaction code can remain separate from content changes.
+To adapt the portfolio, start with `src/content.js` and replace `public/ozgecmis.pdf` (Turkish) and `public/resume.pdf` (English) with your own resumes. The [résumé page](https://emreedonmez.com/resume/) also works without JavaScript. Review the page title, metadata, and profile links before publishing your own copy. Rendering and interaction code can remain separate from content changes.
 
 ## Development checks
 
