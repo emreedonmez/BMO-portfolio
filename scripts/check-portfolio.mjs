@@ -39,6 +39,23 @@ try {
       }), project.name + ' is clipped at ' + width);
     }
     assert.ok(await article.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+    await page.locator('#portfolio [data-action="back"]').click();
+    await page.getByRole('button', {name: 'My Resume', exact:true}).click();
+    const cv = page.getByRole('article', {name:'My Resume'});
+    await cv.locator('.resume-links a').first().waitFor();
+    assert.equal(await cv.locator('.resume-links a').count(),2);
+    assert.ok(await cv.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+    for (const file of ['resume.pdf','ozgecmis.pdf']) {
+      const link=cv.locator('a[href="/'+file+'"]');
+      await link.focus();
+      assert.equal(await link.getAttribute('target'),'_blank');
+      const response=await page.request.get(new URL('/'+file, base).href);
+      assert.match(response.headers()['content-type'],/application\/pdf/);
+      assert.equal((await response.body()).subarray(0,4).toString(),'%PDF');
+    }
+    assert.ok((await page.goto(new URL('/resume/',base).href)).ok());
+    assert.equal(await page.locator('a[download]').count(),2);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     assert.deepEqual(errors, []);
     console.log('Verified project links at', width, height, fallback ? 'HTML' : 'WebGL');
     await page.close();
